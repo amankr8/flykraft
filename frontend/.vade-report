@@ -1,50 +1,42 @@
-# Vercel Web Analytics Installation Report
+# Vercel Speed Insights Installation
 
-## Summary
-Successfully installed and configured Vercel Web Analytics for the Flykraft frontend application following the latest official documentation from Vercel.
+Successfully installed and configured Vercel Speed Insights for the React + Vite project.
 
 ## Changes Made
 
 ### 1. Package Installation
-- **Added**: `@vercel/analytics` v2.0.1 to dependencies
-- **Package Manager**: npm
-- **Files Modified**: 
-  - `frontend/package.json` - Added @vercel/analytics to dependencies
-  - `frontend/package-lock.json` - Updated with new dependency tree
+- Installed `@vercel/speed-insights` package (v2.1.1) using npm
+- Updated `package.json` to include the new dependency
+- Updated `package-lock.json` to reflect the new package and its dependencies
 
-### 2. Analytics Component Integration
-- **File Modified**: `frontend/src/App.jsx`
-- **Changes**:
-  - Added import statement: `import { Analytics } from "@vercel/analytics/react";`
-  - Wrapped both return statements with React Fragments (`<>...</>`)
-  - Added `<Analytics />` component to both routing paths (auth pages and landing page)
-  
-### 3. Implementation Details
-The Analytics component was added to both branches of the App component:
-- Auth pages route (`/signup` and `/login`)
-- Landing page route (default)
+### 2. Code Integration
+- **Modified**: `frontend/src/App.jsx`
+  - Added import: `import { SpeedInsights } from "@vercel/speed-insights/react";`
+  - Added `<SpeedInsights />` component to both render paths in the App component:
+    - Auth page path (signup/login)
+    - Landing page path (default)
+  - Placed the component alongside the existing `<Analytics />` component for consistency
 
-This ensures analytics tracking works across all pages of the application.
+## Implementation Details
 
-## Verification Completed
+Following the official Vercel Speed Insights documentation (fetched from https://vercel.com/docs/speed-insights/quickstart), I used the React-specific integration pattern:
+- Used the React-specific import path: `@vercel/speed-insights/react`
+- Added the `<SpeedInsights />` component as a sibling to the existing Analytics component
+- Preserved the existing code structure and patterns
 
-✅ **Linting**: No ESLint errors introduced
-✅ **Build**: Project builds successfully (231.33 kB bundle)
-✅ **Tests**: All tests pass (2/2 tests passing)
-✅ **Lock Files**: package-lock.json properly updated
+## Verification
 
-## Framework Details
-- **Framework**: React 19.3.0 with Vite 8.2.0
-- **Analytics Package Version**: @vercel/analytics v2.0.1
-- **Installation Method**: Following official Vercel quickstart documentation
+✅ **Linting**: Passed without errors (`npm run lint`)
+✅ **Tests**: All 2 tests passed (`npm run test`)
+✅ **Build**: Successfully built for production (`npm run build`)
+  - Build output: 233.65 kB JS (72.79 kB gzipped)
+  - No build errors or warnings
 
-## Next Steps for Deployment
-1. Deploy the application to Vercel using `vercel deploy`
-2. Enable Web Analytics in the Vercel Dashboard (Analytics section)
-3. Verify setup by checking browser Network tab for requests to `/<unique-path>/view`
+## Next Steps
 
-## Notes
-- The implementation follows the latest official Vercel documentation (fetched December 12, 2026)
-- No additional configuration required for React/Vite projects
-- Analytics routes will be available at `/_vercel/insights/*` after deployment
-- The component is lightweight and won't impact page performance
+After deployment to Vercel:
+1. The Speed Insights tracking script will automatically be deployed at `/_vercel/speed-insights/*`
+2. Performance metrics will be collected from real users
+3. Access the Speed Insights dashboard in Vercel to view the collected metrics
+
+The integration is complete and ready for deployment.
