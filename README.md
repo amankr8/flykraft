@@ -29,6 +29,6 @@ The Vite dev server proxies `/api` requests to Spring Boot on port 8080. Local d
 
 ## Production configuration
 
-The backend `prod` profile forces secure cookies and defaults SameSite to `None` for a cross-origin frontend. Set `SPRING_PROFILES_ACTIVE=prod`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `CORS_ALLOWED_ORIGINS` in the API service. Use an explicit comma-separated list of trusted frontend origins; wildcards are not allowed with credentialed requests. Set `VITE_API_BASE_URL` when building the frontend for a separately hosted API. Configure the static host to serve `index.html` for `/login` and `/signup` routes. Keep these choices in hosting configuration, not source-controlled secrets.
+The backend `prod` profile forces secure cookies and defaults SameSite to `None` for a cross-origin frontend. Set `SPRING_PROFILES_ACTIVE=prod`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `CORS_ALLOWED_ORIGINS` in the API service. Use an explicit comma-separated list of trusted frontend origins; wildcards are not allowed with credentialed requests. Set `VITE_API_BASE_URL` when building the frontend for a separately hosted API. `frontend/vercel.json` rewrites all non-API requests to the SPA entry point, so newly added client routes work on direct navigation; configure equivalent history fallback on other static hosts. Keep these choices in hosting configuration, not source-controlled secrets.
 
 Do not put credentials in source control. Production secrets belong in the hosting provider's environment settings.
